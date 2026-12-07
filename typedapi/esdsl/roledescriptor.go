@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
@@ -70,12 +70,9 @@ func (s *_roleDescriptor) Description(description string) *_roleDescriptor {
 	return s
 }
 
-func (s *_roleDescriptor) Global(globals ...types.GlobalPrivilegeVariant) *_roleDescriptor {
+func (s *_roleDescriptor) Global(global types.GlobalPrivilegeVariant) *_roleDescriptor {
 
-	s.v.Global = make([]types.GlobalPrivilege, len(globals))
-	for i, v := range globals {
-		s.v.Global[i] = *v.GlobalPrivilegeCaster()
-	}
+	s.v.Global = global.GlobalPrivilegeCaster()
 
 	return s
 }

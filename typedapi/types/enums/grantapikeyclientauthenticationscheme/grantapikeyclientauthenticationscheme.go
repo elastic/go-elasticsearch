@@ -16,46 +16,40 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
-// Package contenttype
-package contenttype
+// Package grantapikeyclientauthenticationscheme
+package grantapikeyclientauthenticationscheme
 
 import "strings"
 
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/inference/_types/CommonTypes.ts#L182-L186
-type ContentType struct {
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/security/grant_api_key/types.ts#L60-L65
+type GrantApiKeyClientAuthenticationScheme struct {
 	Name string
 }
 
 var (
-	Text = ContentType{"text"}
 
-	Imageurl = ContentType{"image_url"}
-
-	File = ContentType{"file"}
+	// SharedSecret The client authenticates with the shared secret configured for the JWT realm.
+	SharedSecret = GrantApiKeyClientAuthenticationScheme{"SharedSecret"}
 )
 
-func (c ContentType) MarshalText() (text []byte, err error) {
-	return []byte(c.String()), nil
+func (g GrantApiKeyClientAuthenticationScheme) MarshalText() (text []byte, err error) {
+	return []byte(g.String()), nil
 }
 
-func (c *ContentType) UnmarshalText(text []byte) error {
+func (g *GrantApiKeyClientAuthenticationScheme) UnmarshalText(text []byte) error {
 	switch strings.ReplaceAll(strings.ToLower(string(text)), "\"", "") {
 
-	case "text":
-		*c = Text
-	case "image_url":
-		*c = Imageurl
-	case "file":
-		*c = File
+	case "sharedsecret":
+		*g = SharedSecret
 	default:
-		*c = ContentType{string(text)}
+		*g = GrantApiKeyClientAuthenticationScheme{string(text)}
 	}
 
 	return nil
 }
 
-func (c ContentType) String() string {
-	return c.Name
+func (g GrantApiKeyClientAuthenticationScheme) String() string {
+	return g.Name
 }

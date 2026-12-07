@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 // Get index templates.
 //
@@ -336,6 +336,15 @@ func (r *GetIndexTemplate) MasterTimeout(duration string) *GetIndexTemplate {
 // API name: include_defaults
 func (r *GetIndexTemplate) IncludeDefaults(includedefaults bool) *GetIndexTemplate {
 	r.values.Set("include_defaults", strconv.FormatBool(includedefaults))
+
+	return r
+}
+
+// IncludeManagedFields If true, the response includes internally managed fields, such as
+// `registry_installed`, that are hidden by default.
+// API name: include_managed_fields
+func (r *GetIndexTemplate) IncludeManagedFields(includemanagedfields bool) *GetIndexTemplate {
+	r.values.Set("include_managed_fields", strconv.FormatBool(includemanagedfields))
 
 	return r
 }

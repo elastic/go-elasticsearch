@@ -16,9 +16,9 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
-// Get mapping definitions.
+// Get field mapping definitions.
 //
 // Retrieves mapping definitions for one or more fields. For data streams, the
 // API retrieves field mappings for the stream’s backing indices.
@@ -86,7 +86,7 @@ func NewGetFieldMappingFunc(tp elastictransport.Interface) NewGetFieldMapping {
 	}
 }
 
-// Get mapping definitions.
+// Get field mapping definitions.
 //
 // Retrieves mapping definitions for one or more fields. For data streams, the
 // API retrieves field mappings for the stream’s backing indices.

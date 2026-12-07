@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package types
 
@@ -33,8 +33,14 @@ import (
 
 // CreateOperation type.
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/_global/bulk/types.ts#L139-L139
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/_global/bulk/types.ts#L189-L189
 type CreateOperation struct {
+	// DynamicTemplateParams A map from the full name of fields to the parameters to pass to the dynamic
+	// template selected for that field in `dynamic_templates`. Each value is a map
+	// from parameter names to parameter values. The dynamic template can reference
+	// a parameter with a placeholder such as `{unit:}`, where the text after the
+	// colon is the default value.
+	DynamicTemplateParams map[string]map[string]string `json:"dynamic_template_params,omitempty"`
 	// DynamicTemplates A map from the full name of fields to the name of dynamic templates. It
 	// defaults to an empty map. If a name matches a dynamic template, that template
 	// will be applied regardless of other match predicates defined in the template.
@@ -47,6 +53,9 @@ type CreateOperation struct {
 	IfSeqNo       *int64  `json:"if_seq_no,omitempty"`
 	// Index_ The name of the index or index alias to perform the action on.
 	Index_ *string `json:"_index,omitempty"`
+	// ListExecutedPipelines If `true`, the response includes the ingest pipelines that were run for this
+	// action.
+	ListExecutedPipelines *bool `json:"list_executed_pipelines,omitempty"`
 	// Pipeline The ID of the pipeline to use to preprocess incoming documents. If the index
 	// has a default ingest pipeline specified, setting the value to `_none` turns
 	// off the default ingest pipeline for this request. If a final pipeline is
@@ -54,10 +63,21 @@ type CreateOperation struct {
 	Pipeline *string `json:"pipeline,omitempty"`
 	// RequireAlias If `true`, the request's actions must target an index alias.
 	RequireAlias *bool `json:"require_alias,omitempty"`
+	// RequireDataStream If `true`, the action must target a data stream (existing or to be created).
+	RequireDataStream *bool `json:"require_data_stream,omitempty"`
+	// RouteSlice The slice identifier for a slice-enabled index (`index.slice.enabled` set to
+	// `true`), which scopes the operation to that slice. It overrides the `_slice`
+	// set in the request path.
+	RouteSlice *string `json:"_slice,omitempty"`
 	// Routing A custom value used to route operations to a specific shard, or multiple
-	// comma separated values.
-	Routing     *string                  `json:"routing,omitempty"`
-	Version     *int64                   `json:"version,omitempty"`
+	// comma separated values. Not allowed when `index.slice.enabled` is `true` for
+	// the target index; use `_slice` instead.
+	Routing *string `json:"routing,omitempty"`
+	// Version The explicit version number for concurrency control. It must be a
+	// non-negative long number. This parameter is not supported for `update`
+	// actions.
+	Version *int64 `json:"version,omitempty"`
+	// VersionType The version type. This parameter is not supported for `update` actions.
 	VersionType *versiontype.VersionType `json:"version_type,omitempty"`
 }
 
@@ -75,6 +95,14 @@ func (s *CreateOperation) UnmarshalJSON(data []byte) error {
 		}
 
 		switch t {
+
+		case "dynamic_template_params":
+			if s.DynamicTemplateParams == nil {
+				s.DynamicTemplateParams = make(map[string]map[string]string, 0)
+			}
+			if err := dec.Decode(&s.DynamicTemplateParams); err != nil {
+				return fmt.Errorf("%s | %w", "DynamicTemplateParams", err)
+			}
 
 		case "dynamic_templates":
 			if s.DynamicTemplates == nil {
@@ -114,6 +142,20 @@ func (s *CreateOperation) UnmarshalJSON(data []byte) error {
 				return fmt.Errorf("%s | %w", "Index_", err)
 			}
 
+		case "list_executed_pipelines":
+			var tmp any
+			dec.Decode(&tmp)
+			switch v := tmp.(type) {
+			case string:
+				value, err := strconv.ParseBool(v)
+				if err != nil {
+					return fmt.Errorf("%s | %w", "ListExecutedPipelines", err)
+				}
+				s.ListExecutedPipelines = &value
+			case bool:
+				s.ListExecutedPipelines = &v
+			}
+
 		case "pipeline":
 			var tmp json.RawMessage
 			if err := dec.Decode(&tmp); err != nil {
@@ -138,6 +180,25 @@ func (s *CreateOperation) UnmarshalJSON(data []byte) error {
 				s.RequireAlias = &value
 			case bool:
 				s.RequireAlias = &v
+			}
+
+		case "require_data_stream":
+			var tmp any
+			dec.Decode(&tmp)
+			switch v := tmp.(type) {
+			case string:
+				value, err := strconv.ParseBool(v)
+				if err != nil {
+					return fmt.Errorf("%s | %w", "RequireDataStream", err)
+				}
+				s.RequireDataStream = &value
+			case bool:
+				s.RequireDataStream = &v
+			}
+
+		case "_slice":
+			if err := dec.Decode(&s.RouteSlice); err != nil {
+				return fmt.Errorf("%s | %w", "RouteSlice", err)
 			}
 
 		case "routing":
@@ -170,7 +231,8 @@ func (s *CreateOperation) UnmarshalJSON(data []byte) error {
 // NewCreateOperation returns a CreateOperation.
 func NewCreateOperation() *CreateOperation {
 	r := &CreateOperation{
-		DynamicTemplates: make(map[string]string),
+		DynamicTemplateParams: make(map[string]map[string]string),
+		DynamicTemplates:      make(map[string]string),
 	}
 
 	return r

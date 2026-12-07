@@ -16,14 +16,11 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
-import (
-	"github.com/elastic/go-elasticsearch/v9/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v9/typedapi/types/enums/versiontype"
-)
+import "github.com/elastic/go-elasticsearch/v9/typedapi/types"
 
 type _moreLikeThisQuery struct {
 	v *types.MoreLikeThisQuery
@@ -133,13 +130,6 @@ func (s *_moreLikeThisQuery) MinimumShouldMatch(minimumshouldmatch types.Minimum
 	return s
 }
 
-func (s *_moreLikeThisQuery) Routing(routing string) *_moreLikeThisQuery {
-
-	s.v.Routing = &routing
-
-	return s
-}
-
 func (s *_moreLikeThisQuery) StopWords(stopwords types.StopWordsVariant) *_moreLikeThisQuery {
 
 	s.v.StopWords = *stopwords.StopWordsCaster()
@@ -154,19 +144,6 @@ func (s *_moreLikeThisQuery) Unlike(unlikes ...types.LikeVariant) *_moreLikeThis
 		s.v.Unlike[i] = *v.LikeCaster()
 	}
 
-	return s
-}
-
-func (s *_moreLikeThisQuery) Version(versionnumber int64) *_moreLikeThisQuery {
-
-	s.v.Version = &versionnumber
-
-	return s
-}
-
-func (s *_moreLikeThisQuery) VersionType(versiontype versiontype.VersionType) *_moreLikeThisQuery {
-
-	s.v.VersionType = &versiontype
 	return s
 }
 

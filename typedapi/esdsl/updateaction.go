@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
@@ -53,6 +53,20 @@ func (s *_updateAction) Doc(doc json.RawMessage) *_updateAction {
 func (s *_updateAction) DocAsUpsert(docasupsert bool) *_updateAction {
 
 	s.v.DocAsUpsert = &docasupsert
+
+	return s
+}
+
+func (s *_updateAction) IfPrimaryTerm(ifprimaryterm int64) *_updateAction {
+
+	s.v.IfPrimaryTerm = &ifprimaryterm
+
+	return s
+}
+
+func (s *_updateAction) IfSeqNo(sequencenumber int64) *_updateAction {
+
+	s.v.IfSeqNo = &sequencenumber
 
 	return s
 }

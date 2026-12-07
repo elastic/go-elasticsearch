@@ -16,13 +16,13 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package cloneapikey
 
 // Response holds the response body struct for the package cloneapikey
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/security/clone_api_key/SecurityCloneApiKeyResponse.ts#L23-L48
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/security/clone_api_key/SecurityCloneApiKeyResponse.ts#L23-L48
 type Response struct {
 	// ApiKey The generated API key value for the cloned key.
 	ApiKey string `json:"api_key"`

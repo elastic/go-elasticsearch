@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 // Explain the lifecycle state.
 //
@@ -41,6 +41,7 @@ import (
 
 	"github.com/elastic/elastic-transport-go/v8/elastictransport"
 	"github.com/elastic/go-elasticsearch/v9/typedapi/types"
+	"github.com/elastic/go-elasticsearch/v9/typedapi/types/enums/expandwildcard"
 )
 
 const (
@@ -329,6 +330,20 @@ func (r *ExplainLifecycle) OnlyErrors(onlyerrors bool) *ExplainLifecycle {
 // API name: only_managed
 func (r *ExplainLifecycle) OnlyManaged(onlymanaged bool) *ExplainLifecycle {
 	r.values.Set("only_managed", strconv.FormatBool(onlymanaged))
+
+	return r
+}
+
+// ExpandWildcards Type of index that wildcard patterns can match. If the request can target
+// data streams, this argument determines whether wildcard expressions match
+// hidden data streams. Supports comma-separated values, such as `open,hidden`.
+// API name: expand_wildcards
+func (r *ExplainLifecycle) ExpandWildcards(expandwildcards ...expandwildcard.ExpandWildcard) *ExplainLifecycle {
+	tmp := []string{}
+	for _, item := range expandwildcards {
+		tmp = append(tmp, item.String())
+	}
+	r.values.Set("expand_wildcards", strings.Join(tmp, ","))
 
 	return r
 }

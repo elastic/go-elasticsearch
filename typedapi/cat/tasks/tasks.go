@@ -16,9 +16,9 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
-// Get task information.
+// Get a compact list of running tasks.
 //
 // Get information about tasks currently running in the cluster. IMPORTANT: cat
 // APIs are only intended for human consumption using the command line or Kibana
@@ -76,7 +76,7 @@ func NewTasksFunc(tp elastictransport.Interface) NewTasks {
 	}
 }
 
-// Get task information.
+// Get a compact list of running tasks.
 //
 // Get information about tasks currently running in the cluster. IMPORTANT: cat
 // APIs are only intended for human consumption using the command line or Kibana

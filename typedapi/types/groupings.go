@@ -16,18 +16,18 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package types
 
 // Groupings type.
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/rollup/_types/Groupings.ts#L24-L40
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/rollup/_types/Groupings.ts#L24-L40
 type Groupings struct {
 	// DateHistogram A date histogram group aggregates a date field into time-based buckets. This
 	// group is mandatory; you currently cannot roll up documents without a
 	// timestamp and a `date_histogram` group.
-	DateHistogram *DateHistogramGrouping `json:"date_histogram,omitempty"`
+	DateHistogram DateHistogramGrouping `json:"date_histogram"`
 	// Histogram The histogram group aggregates one or more numeric fields into numeric
 	// histogram intervals.
 	Histogram *HistogramGrouping `json:"histogram,omitempty"`

@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package types
 
@@ -31,7 +31,7 @@ import (
 
 // TrainedModelDeploymentNodesStats type.
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/ml/_types/TrainedModel.ts#L157-L204
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/ml/_types/TrainedModel.ts#L172-L226
 type TrainedModelDeploymentNodesStats struct {
 	AverageInferenceProcessMemoryRssBytes ByteSize `json:"average_inference_process_memory_rss_bytes,omitempty"`
 	// AverageInferenceTimeMs The average time for each inference call to complete on this node.
@@ -53,8 +53,11 @@ type TrainedModelDeploymentNodesStats struct {
 	// NumberOfAllocations The number of allocations assigned to this node.
 	NumberOfAllocations *int `json:"number_of_allocations,omitempty"`
 	// NumberOfPendingRequests The number of inference requests queued to be processed.
-	NumberOfPendingRequests *int  `json:"number_of_pending_requests,omitempty"`
-	PeakThroughputPerMinute int64 `json:"peak_throughput_per_minute"`
+	NumberOfPendingRequests *int `json:"number_of_pending_requests,omitempty"`
+	// PeakInferenceProcessMemoryRssBytes The peak native memory (resident set size) of the inference process on this
+	// node.
+	PeakInferenceProcessMemoryRssBytes ByteSize `json:"peak_inference_process_memory_rss_bytes,omitempty"`
+	PeakThroughputPerMinute            int64    `json:"peak_throughput_per_minute"`
 	// RejectedExecutionCount The number of inference requests that were not processed because the queue
 	// was full.
 	RejectedExecutionCount *int `json:"rejected_execution_count,omitempty"`
@@ -206,6 +209,11 @@ func (s *TrainedModelDeploymentNodesStats) UnmarshalJSON(data []byte) error {
 			case float64:
 				f := int(v)
 				s.NumberOfPendingRequests = &f
+			}
+
+		case "peak_inference_process_memory_rss_bytes":
+			if err := dec.Decode(&s.PeakInferenceProcessMemoryRssBytes); err != nil {
+				return fmt.Errorf("%s | %w", "PeakInferenceProcessMemoryRssBytes", err)
 			}
 
 		case "peak_throughput_per_minute":

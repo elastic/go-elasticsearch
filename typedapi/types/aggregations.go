@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package types
 
@@ -30,7 +30,7 @@ import (
 
 // Aggregations type.
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/_types/aggregations/AggregationContainer.ts#L110-L555
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/_types/aggregations/AggregationContainer.ts#L111-L565
 type Aggregations struct {
 	AdditionalAggregationsProperty map[string]json.RawMessage `json:"-"`
 	// AdjacencyMatrix A bucket aggregation returning a form of adjacency matrix. The request
@@ -247,6 +247,12 @@ type Aggregations struct {
 	// documents from nested documents. Should only be defined inside a `nested`
 	// aggregation.
 	ReverseNested *ReverseNestedAggregation `json:"reverse_nested,omitempty"`
+	// RoaringBitmap Returns the exact distinct values of an `integer` or `long` field across the
+	// matching documents, as a base64-encoded portable roaring bitmap. The result
+	// can be passed to the `bitmap_terms` query. It can't be placed inside an
+	// aggregation that produces more than one bucket, such as `terms` or
+	// `histogram`.
+	RoaringBitmap *RoaringBitmapAggregation `json:"roaring_bitmap,omitempty"`
 	// Sampler A filtering aggregation used to limit any sub aggregations' processing to a
 	// sample of the top-scoring documents.
 	Sampler *SamplerAggregation `json:"sampler,omitempty"`
@@ -686,6 +692,11 @@ func (s *Aggregations) UnmarshalJSON(data []byte) error {
 		case "reverse_nested":
 			if err := dec.Decode(&s.ReverseNested); err != nil {
 				return fmt.Errorf("%s | %w", "ReverseNested", err)
+			}
+
+		case "roaring_bitmap":
+			if err := dec.Decode(&s.RoaringBitmap); err != nil {
+				return fmt.Errorf("%s | %w", "RoaringBitmap", err)
 			}
 
 		case "sampler":
