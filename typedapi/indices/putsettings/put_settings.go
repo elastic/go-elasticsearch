@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 // Update index settings.
 //
@@ -903,13 +903,13 @@ func (r *PutSettings) MaxRescoreWindow(maxrescorewindow int) *PutSettings {
 }
 
 // API name: max_result_window
-func (r *PutSettings) MaxResultWindow(maxresultwindow int) *PutSettings {
+func (r *PutSettings) MaxResultWindow(stringifiedinteger types.StringifiedintegerVariant) *PutSettings {
 	// Initialize the request if it is not already initialized
 	if r.req == nil {
 		r.req = NewRequest()
 	}
 
-	r.req.MaxResultWindow = &maxresultwindow
+	r.req.MaxResultWindow = *stringifiedinteger.StringifiedintegerCaster()
 
 	return r
 }
@@ -1078,6 +1078,18 @@ func (r *PutSettings) RefreshInterval(duration types.DurationVariant) *PutSettin
 	}
 
 	r.req.RefreshInterval = *duration.DurationCaster()
+
+	return r
+}
+
+// API name: requests
+func (r *PutSettings) Requests(requests types.RequestsVariant) *PutSettings {
+	// Initialize the request if it is not already initialized
+	if r.req == nil {
+		r.req = NewRequest()
+	}
+
+	r.req.Requests = requests.RequestsCaster()
 
 	return r
 }

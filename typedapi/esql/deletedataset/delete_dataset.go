@@ -16,9 +16,12 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
-// Delete one or more ES|QL datasets.
+// Delete ES|QL datasets.
+//
+// Deletes one or more datasets used in ES|QL data federation. If any specified
+// dataset does not exist, the request fails and no datasets are deleted.
 package deletedataset
 
 import (
@@ -76,9 +79,14 @@ func NewDeleteDatasetFunc(tp elastictransport.Interface) NewDeleteDataset {
 	}
 }
 
-// Delete one or more ES|QL datasets.
+// Delete ES|QL datasets.
 //
-// https://www.elastic.co/docs/api/doc/elasticsearch#TODO
+// Deletes one or more datasets used in ES|QL data federation. If any specified
+// dataset does not exist, the request fails and no datasets are deleted.
+//
+// [Elasticsearch] https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-esql-delete-dataset
+//
+// [Serverless] https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-esql-delete-dataset
 func New(tp elastictransport.Interface) *DeleteDataset {
 	r := &DeleteDataset{
 		transport: tp,

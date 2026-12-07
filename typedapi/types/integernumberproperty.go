@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package types
 
@@ -36,7 +36,7 @@ import (
 
 // IntegerNumberProperty type.
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/_types/mapping/core.ts#L206-L209
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/_types/mapping/core.ts#L207-L219
 type IntegerNumberProperty struct {
 	Boost           *Float64                       `json:"boost,omitempty"`
 	Coerce          *bool                          `json:"coerce,omitempty"`
@@ -47,6 +47,11 @@ type IntegerNumberProperty struct {
 	IgnoreAbove     *int                           `json:"ignore_above,omitempty"`
 	IgnoreMalformed *bool                          `json:"ignore_malformed,omitempty"`
 	Index           *bool                          `json:"index,omitempty"`
+	// IndexTerms If `true`, the field's values are indexed in an inverted index instead of a
+	// BKD tree. This speeds up queries that match a field against many values, such
+	// as `terms` queries, but wide range queries are typically slower than on a BKD
+	// tree. Requires `index` to be `true`.
+	IndexTerms *bool `json:"index_terms,omitempty"`
 	// Meta Metadata about the field.
 	Meta                map[string]string                                `json:"meta,omitempty"`
 	NullValue           *int                                             `json:"null_value,omitempty"`
@@ -553,6 +558,20 @@ func (s *IntegerNumberProperty) UnmarshalJSON(data []byte) error {
 				s.Index = &v
 			}
 
+		case "index_terms":
+			var tmp any
+			dec.Decode(&tmp)
+			switch v := tmp.(type) {
+			case string:
+				value, err := strconv.ParseBool(v)
+				if err != nil {
+					return fmt.Errorf("%s | %w", "IndexTerms", err)
+				}
+				s.IndexTerms = &value
+			case bool:
+				s.IndexTerms = &v
+			}
+
 		case "meta":
 			if s.Meta == nil {
 				s.Meta = make(map[string]string, 0)
@@ -991,6 +1010,7 @@ func (s IntegerNumberProperty) MarshalJSON() ([]byte, error) {
 		IgnoreAbove:         s.IgnoreAbove,
 		IgnoreMalformed:     s.IgnoreMalformed,
 		Index:               s.Index,
+		IndexTerms:          s.IndexTerms,
 		Meta:                s.Meta,
 		NullValue:           s.NullValue,
 		OnScriptError:       s.OnScriptError,

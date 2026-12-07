@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
@@ -34,6 +34,19 @@ func NewDeleteOperation() *_deleteOperation {
 
 	return &_deleteOperation{v: types.NewDeleteOperation()}
 
+}
+
+func (s *_deleteOperation) Version(versionnumber int64) *_deleteOperation {
+
+	s.v.Version = &versionnumber
+
+	return s
+}
+
+func (s *_deleteOperation) VersionType(versiontype versiontype.VersionType) *_deleteOperation {
+
+	s.v.VersionType = &versiontype
+	return s
 }
 
 func (s *_deleteOperation) Id_(id string) *_deleteOperation {
@@ -64,23 +77,17 @@ func (s *_deleteOperation) Index_(indexname string) *_deleteOperation {
 	return s
 }
 
+func (s *_deleteOperation) RouteSlice(sliceid string) *_deleteOperation {
+
+	s.v.RouteSlice = &sliceid
+
+	return s
+}
+
 func (s *_deleteOperation) Routing(routing string) *_deleteOperation {
 
 	s.v.Routing = &routing
 
-	return s
-}
-
-func (s *_deleteOperation) Version(versionnumber int64) *_deleteOperation {
-
-	s.v.Version = &versionnumber
-
-	return s
-}
-
-func (s *_deleteOperation) VersionType(versiontype versiontype.VersionType) *_deleteOperation {
-
-	s.v.VersionType = &versiontype
 	return s
 }
 

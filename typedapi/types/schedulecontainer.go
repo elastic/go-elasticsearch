@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package types
 
@@ -31,16 +31,18 @@ import (
 
 // ScheduleContainer type.
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/watcher/_types/Schedule.ts#L80-L92
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/watcher/_types/Schedule.ts#L80-L96
 type ScheduleContainer struct {
 	Cron     *string         `json:"cron,omitempty"`
 	Daily    *DailySchedule  `json:"daily,omitempty"`
 	Hourly   *HourlySchedule `json:"hourly,omitempty"`
 	Interval Duration        `json:"interval,omitempty"`
 	Monthly  []TimeOfMonth   `json:"monthly,omitempty"`
-	Timezone *string         `json:"timezone,omitempty"`
-	Weekly   []TimeOfWeek    `json:"weekly,omitempty"`
-	Yearly   []TimeOfYear    `json:"yearly,omitempty"`
+	// Timezone The time zone to use for the schedule. Not supported for `interval`
+	// schedules.
+	Timezone *string      `json:"timezone,omitempty"`
+	Weekly   []TimeOfWeek `json:"weekly,omitempty"`
+	Yearly   []TimeOfYear `json:"yearly,omitempty"`
 }
 
 func (s *ScheduleContainer) UnmarshalJSON(data []byte) error {

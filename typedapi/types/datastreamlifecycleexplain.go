@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package types
 
@@ -31,17 +31,24 @@ import (
 
 // DataStreamLifecycleExplain type.
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/indices/explain_data_lifecycle/IndicesExplainDataLifecycleResponse.ts#L31-L41
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/indices/explain_data_lifecycle/IndicesExplainDataLifecycleResponse.ts#L31-L86
 type DataStreamLifecycleExplain struct {
 	Error                   *string                          `json:"error,omitempty"`
+	FrozenTransitionStatus  *string                          `json:"frozen_transition_status,omitempty"`
 	GenerationTime          Duration                         `json:"generation_time,omitempty"`
 	Index                   string                           `json:"index"`
 	IndexCreationDateMillis *int64                           `json:"index_creation_date_millis,omitempty"`
 	Lifecycle               *DataStreamLifecycleWithRollover `json:"lifecycle,omitempty"`
 	ManagedByLifecycle      bool                             `json:"managed_by_lifecycle"`
 	RolloverDateMillis      *int64                           `json:"rollover_date_millis,omitempty"`
-	TimeSinceIndexCreation  Duration                         `json:"time_since_index_creation,omitempty"`
-	TimeSinceRollover       Duration                         `json:"time_since_rollover,omitempty"`
+	// TailMergeDate The date the index tail was last merged. Only returned if the `human` query
+	// parameter is `true`.
+	TailMergeDate DateTime `json:"tail_merge_date,omitempty"`
+	// TailMergeDateMillis The date the index tail was last merged, in milliseconds since the epoch.
+	TailMergeDateMillis    *int64   `json:"tail_merge_date_millis,omitempty"`
+	TimeSinceIndexCreation Duration `json:"time_since_index_creation,omitempty"`
+	TimeSinceRollover      Duration `json:"time_since_rollover,omitempty"`
+	UnmanagedReason        *string  `json:"unmanaged_reason,omitempty"`
 }
 
 func (s *DataStreamLifecycleExplain) UnmarshalJSON(data []byte) error {
@@ -70,6 +77,18 @@ func (s *DataStreamLifecycleExplain) UnmarshalJSON(data []byte) error {
 				o = string(tmp[:])
 			}
 			s.Error = &o
+
+		case "frozen_transition_status":
+			var tmp json.RawMessage
+			if err := dec.Decode(&tmp); err != nil {
+				return fmt.Errorf("%s | %w", "FrozenTransitionStatus", err)
+			}
+			o := string(tmp[:])
+			o, err = strconv.Unquote(o)
+			if err != nil {
+				o = string(tmp[:])
+			}
+			s.FrozenTransitionStatus = &o
 
 		case "generation_time":
 			if err := dec.Decode(&s.GenerationTime); err != nil {
@@ -110,6 +129,16 @@ func (s *DataStreamLifecycleExplain) UnmarshalJSON(data []byte) error {
 				return fmt.Errorf("%s | %w", "RolloverDateMillis", err)
 			}
 
+		case "tail_merge_date":
+			if err := dec.Decode(&s.TailMergeDate); err != nil {
+				return fmt.Errorf("%s | %w", "TailMergeDate", err)
+			}
+
+		case "tail_merge_date_millis":
+			if err := dec.Decode(&s.TailMergeDateMillis); err != nil {
+				return fmt.Errorf("%s | %w", "TailMergeDateMillis", err)
+			}
+
 		case "time_since_index_creation":
 			if err := dec.Decode(&s.TimeSinceIndexCreation); err != nil {
 				return fmt.Errorf("%s | %w", "TimeSinceIndexCreation", err)
@@ -119,6 +148,18 @@ func (s *DataStreamLifecycleExplain) UnmarshalJSON(data []byte) error {
 			if err := dec.Decode(&s.TimeSinceRollover); err != nil {
 				return fmt.Errorf("%s | %w", "TimeSinceRollover", err)
 			}
+
+		case "unmanaged_reason":
+			var tmp json.RawMessage
+			if err := dec.Decode(&tmp); err != nil {
+				return fmt.Errorf("%s | %w", "UnmanagedReason", err)
+			}
+			o := string(tmp[:])
+			o, err = strconv.Unquote(o)
+			if err != nil {
+				o = string(tmp[:])
+			}
+			s.UnmanagedReason = &o
 
 		}
 	}

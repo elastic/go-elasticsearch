@@ -16,14 +16,11 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
-import (
-	"github.com/elastic/go-elasticsearch/v9/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v9/typedapi/types/enums/versiontype"
-)
+import "github.com/elastic/go-elasticsearch/v9/typedapi/types"
 
 type _updateOperation struct {
 	v *types.UpdateOperation
@@ -37,6 +34,20 @@ func NewUpdateOperation() *_updateOperation {
 
 }
 
+func (s *_updateOperation) ListExecutedPipelines(listexecutedpipelines bool) *_updateOperation {
+
+	s.v.ListExecutedPipelines = &listexecutedpipelines
+
+	return s
+}
+
+func (s *_updateOperation) Pipeline(pipeline string) *_updateOperation {
+
+	s.v.Pipeline = &pipeline
+
+	return s
+}
+
 func (s *_updateOperation) RequireAlias(requirealias bool) *_updateOperation {
 
 	s.v.RequireAlias = &requirealias
@@ -47,6 +58,13 @@ func (s *_updateOperation) RequireAlias(requirealias bool) *_updateOperation {
 func (s *_updateOperation) RetryOnConflict(retryonconflict int) *_updateOperation {
 
 	s.v.RetryOnConflict = &retryonconflict
+
+	return s
+}
+
+func (s *_updateOperation) Source_(sourceconfig types.SourceConfigVariant) *_updateOperation {
+
+	s.v.Source_ = *sourceconfig.SourceConfigCaster()
 
 	return s
 }
@@ -79,23 +97,17 @@ func (s *_updateOperation) Index_(indexname string) *_updateOperation {
 	return s
 }
 
+func (s *_updateOperation) RouteSlice(sliceid string) *_updateOperation {
+
+	s.v.RouteSlice = &sliceid
+
+	return s
+}
+
 func (s *_updateOperation) Routing(routing string) *_updateOperation {
 
 	s.v.Routing = &routing
 
-	return s
-}
-
-func (s *_updateOperation) Version(versionnumber int64) *_updateOperation {
-
-	s.v.Version = &versionnumber
-
-	return s
-}
-
-func (s *_updateOperation) VersionType(versiontype versiontype.VersionType) *_updateOperation {
-
-	s.v.VersionType = &versiontype
 	return s
 }
 

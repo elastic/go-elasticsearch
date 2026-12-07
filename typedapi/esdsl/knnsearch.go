@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
@@ -84,9 +84,9 @@ func (s *_knnSearch) QueryName_(queryname_ string) *_knnSearch {
 	return s
 }
 
-func (s *_knnSearch) QueryVector(queryvectors ...float32) *_knnSearch {
+func (s *_knnSearch) QueryVector(queryvector types.QueryVectorVariant) *_knnSearch {
 
-	s.v.QueryVector = queryvectors
+	s.v.QueryVector = *queryvector.QueryVectorCaster()
 
 	return s
 }

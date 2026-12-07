@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
@@ -43,9 +43,30 @@ func (s *_searchableSnapshotAction) ForceMergeIndex(forcemergeindex bool) *_sear
 	return s
 }
 
+func (s *_searchableSnapshotAction) ForceMergeOnClone(forcemergeonclone bool) *_searchableSnapshotAction {
+
+	s.v.ForceMergeOnClone = &forcemergeonclone
+
+	return s
+}
+
+func (s *_searchableSnapshotAction) ReplicateFor(duration types.DurationVariant) *_searchableSnapshotAction {
+
+	s.v.ReplicateFor = *duration.DurationCaster()
+
+	return s
+}
+
 func (s *_searchableSnapshotAction) SnapshotRepository(snapshotrepository string) *_searchableSnapshotAction {
 
 	s.v.SnapshotRepository = snapshotrepository
+
+	return s
+}
+
+func (s *_searchableSnapshotAction) TotalShardsPerNode(totalshardspernode int) *_searchableSnapshotAction {
+
+	s.v.TotalShardsPerNode = &totalshardspernode
 
 	return s
 }

@@ -16,14 +16,14 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 // Package tasktype
 package tasktype
 
 import "strings"
 
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/inference/_types/TaskType.ts#L20-L30
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/inference/_types/TaskType.ts#L20-L32
 type TaskType struct {
 	Name string
 }
@@ -40,6 +40,10 @@ var (
 	Chatcompletion = TaskType{"chat_completion"}
 
 	Embedding = TaskType{"embedding"}
+
+	Documentextraction = TaskType{"document_extraction"}
+
+	Decision = TaskType{"decision"}
 )
 
 func (t TaskType) MarshalText() (text []byte, err error) {
@@ -61,6 +65,10 @@ func (t *TaskType) UnmarshalText(text []byte) error {
 		*t = Chatcompletion
 	case "embedding":
 		*t = Embedding
+	case "document_extraction":
+		*t = Documentextraction
+	case "decision":
+		*t = Decision
 	default:
 		*t = TaskType{string(text)}
 	}

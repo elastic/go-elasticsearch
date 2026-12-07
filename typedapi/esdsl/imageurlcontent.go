@@ -16,20 +16,33 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
-package types
+package esdsl
 
-// RoleDescriptorWrapper type.
-//
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/security/get_service_accounts/types.ts#L22-L24
-type RoleDescriptorWrapper struct {
-	RoleDescriptor RoleDescriptorRead `json:"role_descriptor"`
+import "github.com/elastic/go-elasticsearch/v9/typedapi/types"
+
+type _imageUrlContent struct {
+	v *types.ImageUrlContent
 }
 
-// NewRoleDescriptorWrapper returns a RoleDescriptorWrapper.
-func NewRoleDescriptorWrapper() *RoleDescriptorWrapper {
-	r := &RoleDescriptorWrapper{}
+func NewImageUrlContent(imageurl types.ImageUrlVariant) *_imageUrlContent {
 
-	return r
+	tmp := &_imageUrlContent{v: types.NewImageUrlContent()}
+
+	tmp.ImageUrl(imageurl)
+
+	return tmp
+
+}
+
+func (s *_imageUrlContent) ImageUrl(imageurl types.ImageUrlVariant) *_imageUrlContent {
+
+	s.v.ImageUrl = *imageurl.ImageUrlCaster()
+
+	return s
+}
+
+func (s *_imageUrlContent) ImageUrlContentCaster() *types.ImageUrlContent {
+	return s.v
 }

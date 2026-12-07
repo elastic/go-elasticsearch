@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package update
 
@@ -29,7 +29,7 @@ import (
 
 // Response holds the response body struct for the package update
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/inference/update/UpdateInferenceResponse.ts#L22-L25
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/inference/update/UpdateInferenceResponse.ts#L22-L25
 type Response struct {
 	// ChunkingSettings The chunking configuration object. Applies only to the `embedding`,
 	// `sparse_embedding` and `text_embedding` task types. Not applicable to the
@@ -37,6 +37,10 @@ type Response struct {
 	ChunkingSettings *types.InferenceChunkingSettings `json:"chunking_settings,omitempty"`
 	// InferenceId The inference Id
 	InferenceId string `json:"inference_id"`
+	// Metadata Metadata about the endpoint, such as the model it serves, where it is
+	// available and what it supports. It is returned for the endpoints of the
+	// Elastic Inference Service.
+	Metadata *types.EndpointMetadata `json:"metadata,omitempty"`
 	// Service The service type
 	Service string `json:"service"`
 	// ServiceSettings Settings specific to the service

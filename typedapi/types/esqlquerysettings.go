@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package types
 
@@ -34,7 +34,7 @@ import (
 // exposed as request-body parameters can be set here; other `SET`-only settings
 // (such as `unmapped_fields`) must be supplied in the query itself.
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/esql/_types/types.ts#L175-L212
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/esql/_types/types.ts#L196-L249
 type EsqlQuerySettings struct {
 	// Approximation Enables query approximation if possible for the query. `false` (the default)
 	// disables query approximation and `true` enables it with default settings. A
@@ -52,6 +52,14 @@ type EsqlQuerySettings struct {
 	// TimeZone The default timezone to be used in the query. It defaults to UTC and
 	// overrides the `time_zone` request parameter.
 	TimeZone *string `json:"time_zone,omitempty"`
+	// WildcardsMatchDatasets Whether a wildcard in `FROM` also matches datasets. When `false`, a wildcard
+	// does not match a dataset, and a dataset is reached by its exact name. Other
+	// abstractions that a wildcard matches are unaffected.
+	WildcardsMatchDatasets *bool `json:"wildcards_match_datasets,omitempty"`
+	// WildcardsMatchViews Whether a wildcard in `FROM` also matches views. When `false`, a wildcard
+	// does not match a view, and a view is reached by its exact name. Other
+	// abstractions that a wildcard matches are unaffected.
+	WildcardsMatchViews *bool `json:"wildcards_match_views,omitempty"`
 }
 
 func (s *EsqlQuerySettings) UnmarshalJSON(data []byte) error {
@@ -126,6 +134,34 @@ func (s *EsqlQuerySettings) UnmarshalJSON(data []byte) error {
 				o = string(tmp[:])
 			}
 			s.TimeZone = &o
+
+		case "wildcards_match_datasets":
+			var tmp any
+			dec.Decode(&tmp)
+			switch v := tmp.(type) {
+			case string:
+				value, err := strconv.ParseBool(v)
+				if err != nil {
+					return fmt.Errorf("%s | %w", "WildcardsMatchDatasets", err)
+				}
+				s.WildcardsMatchDatasets = &value
+			case bool:
+				s.WildcardsMatchDatasets = &v
+			}
+
+		case "wildcards_match_views":
+			var tmp any
+			dec.Decode(&tmp)
+			switch v := tmp.(type) {
+			case string:
+				value, err := strconv.ParseBool(v)
+				if err != nil {
+					return fmt.Errorf("%s | %w", "WildcardsMatchViews", err)
+				}
+				s.WildcardsMatchViews = &value
+			case bool:
+				s.WildcardsMatchViews = &v
+			}
 
 		}
 	}

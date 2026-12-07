@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
@@ -53,6 +53,13 @@ func (s *_sourceOnlyRepositorySettingsForAzure) Container(container string) *_so
 	return s
 }
 
+func (s *_sourceOnlyRepositorySettingsForAzure) DataAccessTier(dataaccesstier string) *_sourceOnlyRepositorySettingsForAzure {
+
+	s.v.DataAccessTier = &dataaccesstier
+
+	return s
+}
+
 func (s *_sourceOnlyRepositorySettingsForAzure) DeleteObjectsMaxSize(deleteobjectsmaxsize int) *_sourceOnlyRepositorySettingsForAzure {
 
 	s.v.DeleteObjectsMaxSize = &deleteobjectsmaxsize
@@ -70,6 +77,13 @@ func (s *_sourceOnlyRepositorySettingsForAzure) LocationMode(locationmode string
 func (s *_sourceOnlyRepositorySettingsForAzure) MaxConcurrentBatchDeletes(maxconcurrentbatchdeletes int) *_sourceOnlyRepositorySettingsForAzure {
 
 	s.v.MaxConcurrentBatchDeletes = &maxconcurrentbatchdeletes
+
+	return s
+}
+
+func (s *_sourceOnlyRepositorySettingsForAzure) MetadataAccessTier(metadataaccesstier string) *_sourceOnlyRepositorySettingsForAzure {
+
+	s.v.MetadataAccessTier = &metadataaccesstier
 
 	return s
 }

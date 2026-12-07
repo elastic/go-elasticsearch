@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package tags
 
@@ -30,7 +30,7 @@ import (
 
 // Request holds the request body struct for the package tags
 //
-// https://github.com/elastic/elasticsearch-specification/blob/9fcf6a64c550d2e8090c8134867f200b56fd7fc7/specification/project/tags/TagsRequest.ts#L23-L53
+// https://github.com/elastic/elasticsearch-specification/blob/58201ec7f305e8089b99af3c56bcd7fc7474fea6/specification/project/tags/TagsRequest.ts#L23-L53
 type Request struct {
 	// ProjectRouting A Lucene query using project metadata tags used to filter which projects are
 	// returned in the response. Examples: _alias:my-project _alias:_origin

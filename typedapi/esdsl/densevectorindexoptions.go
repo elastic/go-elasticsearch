@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
@@ -39,9 +39,37 @@ func NewDenseVectorIndexOptions(type_ densevectorindexoptionstype.DenseVectorInd
 
 }
 
+func (s *_denseVectorIndexOptions) AutoCalibrate(autocalibrate bool) *_denseVectorIndexOptions {
+
+	s.v.AutoCalibrate = &autocalibrate
+
+	return s
+}
+
+func (s *_denseVectorIndexOptions) Bits(bits int) *_denseVectorIndexOptions {
+
+	s.v.Bits = &bits
+
+	return s
+}
+
+func (s *_denseVectorIndexOptions) ClusterSize(clustersize int) *_denseVectorIndexOptions {
+
+	s.v.ClusterSize = &clustersize
+
+	return s
+}
+
 func (s *_denseVectorIndexOptions) ConfidenceInterval(confidenceinterval float32) *_denseVectorIndexOptions {
 
 	s.v.ConfidenceInterval = &confidenceinterval
+
+	return s
+}
+
+func (s *_denseVectorIndexOptions) DefaultVisitPercentage(defaultvisitpercentage float32) *_denseVectorIndexOptions {
+
+	s.v.DefaultVisitPercentage = &defaultvisitpercentage
 
 	return s
 }
@@ -67,9 +95,23 @@ func (s *_denseVectorIndexOptions) M(m int) *_denseVectorIndexOptions {
 	return s
 }
 
+func (s *_denseVectorIndexOptions) OnDiskMerge(ondiskmerge bool) *_denseVectorIndexOptions {
+
+	s.v.OnDiskMerge = &ondiskmerge
+
+	return s
+}
+
 func (s *_denseVectorIndexOptions) OnDiskRescore(ondiskrescore bool) *_denseVectorIndexOptions {
 
 	s.v.OnDiskRescore = &ondiskrescore
+
+	return s
+}
+
+func (s *_denseVectorIndexOptions) Precondition(precondition bool) *_denseVectorIndexOptions {
+
+	s.v.Precondition = &precondition
 
 	return s
 }
@@ -85,6 +127,14 @@ func (s *_denseVectorIndexOptions) Type(type_ densevectorindexoptionstype.DenseV
 
 	s.v.Type = type_
 	return s
+}
+
+func (s *_denseVectorIndexOptions) SemanticTextIndexOptionsCaster() *types.SemanticTextIndexOptions {
+	container := types.NewSemanticTextIndexOptions()
+
+	container.DenseVector = s.v
+
+	return container
 }
 
 func (s *_denseVectorIndexOptions) DenseVectorIndexOptionsCaster() *types.DenseVectorIndexOptions {

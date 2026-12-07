@@ -16,7 +16,7 @@
 // under the License.
 
 // Code generated from the elasticsearch-specification DO NOT EDIT.
-// https://github.com/elastic/elasticsearch-specification/tree/9fcf6a64c550d2e8090c8134867f200b56fd7fc7
+// https://github.com/elastic/elasticsearch-specification/tree/58201ec7f305e8089b99af3c56bcd7fc7474fea6
 
 package esdsl
 
@@ -29,13 +29,9 @@ type _storage struct {
 	v *types.Storage
 }
 
-func NewStorage(type_ storagetype.StorageType) *_storage {
+func NewStorage() *_storage {
 
-	tmp := &_storage{v: types.NewStorage()}
-
-	tmp.Type(type_)
-
-	return tmp
+	return &_storage{v: types.NewStorage()}
 
 }
 
@@ -55,7 +51,7 @@ func (s *_storage) StatsRefreshInterval(duration types.DurationVariant) *_storag
 
 func (s *_storage) Type(type_ storagetype.StorageType) *_storage {
 
-	s.v.Type = type_
+	s.v.Type = &type_
 	return s
 }
 
