@@ -1,5 +1,41 @@
 # Changelog
 
+## [9.6.0](https://github.com/elastic/go-elasticsearch/compare/v9.5.3...v9.6.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* **Typed API:** RouteSlice is removed from bulk, count, delete, delete_by_query, explain, get, index, mget, mtermvectors, search, termvectors, update and update_by_query, and takes a list of values in msearch, search_shards and validate_query.
+* **Typed API:** Failures in reindex, update_by_query and delete_by_query responses is now a list of BulkByPaginatedSearchFailure, a union of *BulkIndexByScrollFailure and ShardFailure.
+* **Typed API:** TopMetricsAggregation no longer has Field, Missing and Script; FieldCollapse.Collapse and DatasetFieldMapping.Path are removed.
+* **Typed API:** security: the CreateApiKey name is now required, GetServiceAccounts returns ServiceAccountInfo values (RoleDescriptorWrapper is removed), Role.Global is now a GlobalPrivilege, and ApplicationGlobalUserPrivileges.Manage is now a pointer.
+* **Typed API:** HotThreads Sort now takes a ThreadSortOrder; Segment.Compound and Segment.Version are now pointers; DenseVectorOffHeapStats.Fielddata now maps to DenseVectorFieldOffHeapStats.
+* **Typed API:** QueryVector in kNN queries, searches and retrievers is now a union of a float array and a base64 string; in the DSL, use esdsl.NewQueryVector().Floats(...).
+* **esapi:** the Search slice parameter (SearchRequest.Slice and Search.WithSlice) now takes a list of values.
+
+### Features
+
+* **esapi:** Update 9.6 client from spec b17a03b ([ca69953](https://github.com/elastic/go-elasticsearch/commit/ca69953f836d5a3f77fb9b07a115b4b85db407cf))
+* **Typed API:** Update 9.6 client from spec 58201ec7f ([3baf56e](https://github.com/elastic/go-elasticsearch/commit/3baf56ef7868e443c3950c31f81531ba1f8d5e4e))
+
+
+### Bug Fixes
+
+* **build:** Normalize legacy manifest timestamps to UTC ([#1588](https://github.com/elastic/go-elasticsearch/issues/1588)) ([f13cda0](https://github.com/elastic/go-elasticsearch/commit/f13cda04963bfeb467279a4f1151dbe71d76a90d))
+* **build:** Retain snapshot fallback when the release index fails ([#1589](https://github.com/elastic/go-elasticsearch/issues/1589)) ([17ebbb5](https://github.com/elastic/go-elasticsearch/commit/17ebbb57fd68b95966a6d1004e35e9237c7d1b07))
+* **ci:** Pin ESAPI generator tooling ([#1548](https://github.com/elastic/go-elasticsearch/issues/1548)) ([f140830](https://github.com/elastic/go-elasticsearch/commit/f14083019312de66451826224234628c65658b1a))
+* **ci:** Remove unnecessary goimports installation ([#1550](https://github.com/elastic/go-elasticsearch/issues/1550)) ([e06041b](https://github.com/elastic/go-elasticsearch/commit/e06041b9da5ebe337d332ed5241e3dbfbe1b6701))
+* **esutil:** Reject expired contexts in BulkIndexer.Add ([#1586](https://github.com/elastic/go-elasticsearch/issues/1586)) ([ecf1c4c](https://github.com/elastic/go-elasticsearch/commit/ecf1c4cca65465825b70eab6478e36cd31183d79))
+
+
+### Miscellaneous Chores
+
+* **Typed API:** Failures in reindex, update_by_query and delete_by_query responses is now a list of BulkByPaginatedSearchFailure, a union of *BulkIndexByScrollFailure and ShardFailure. ([3baf56e](https://github.com/elastic/go-elasticsearch/commit/3baf56ef7868e443c3950c31f81531ba1f8d5e4e))
+* **Typed API:** HotThreads Sort now takes a ThreadSortOrder; Segment.Compound and Segment.Version are now pointers; DenseVectorOffHeapStats.Fielddata now maps to DenseVectorFieldOffHeapStats. ([3baf56e](https://github.com/elastic/go-elasticsearch/commit/3baf56ef7868e443c3950c31f81531ba1f8d5e4e))
+* **Typed API:** RouteSlice is removed from bulk, count, delete, delete_by_query, explain, get, index, mget, mtermvectors, search, termvectors, update and update_by_query, and takes a list of values in msearch, search_shards and validate_query. ([3baf56e](https://github.com/elastic/go-elasticsearch/commit/3baf56ef7868e443c3950c31f81531ba1f8d5e4e))
+* **Typed API:** Security: the CreateApiKey name is now required, GetServiceAccounts returns ServiceAccountInfo values (RoleDescriptorWrapper is removed), Role.Global is now a GlobalPrivilege, and ApplicationGlobalUserPrivileges.Manage is now a pointer. ([3baf56e](https://github.com/elastic/go-elasticsearch/commit/3baf56ef7868e443c3950c31f81531ba1f8d5e4e))
+* **Typed API:** TopMetricsAggregation no longer has Field, Missing and Script; FieldCollapse.Collapse and DatasetFieldMapping.Path are removed. ([3baf56e](https://github.com/elastic/go-elasticsearch/commit/3baf56ef7868e443c3950c31f81531ba1f8d5e4e))
+
 ## [9.5.0](https://github.com/elastic/go-elasticsearch/compare/v9.4.2...v9.5.0) (2026-08-04)
 
 
