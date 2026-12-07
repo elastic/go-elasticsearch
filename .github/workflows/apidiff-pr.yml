@@ -30,6 +30,9 @@ jobs:
           go-version-file: go.mod
 
       - name: Install apidiff
+        # golang.org/x/exp may require a newer Go than this repo's go.mod
+        env:
+          GOTOOLCHAIN: auto
         run: go install golang.org/x/exp/cmd/apidiff@latest
 
       - name: Run apidiff
