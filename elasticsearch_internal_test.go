@@ -1846,12 +1846,15 @@ func TestAutoDrainBodyEnablesConnectionReuse(t *testing.T) {
 
 func TestAutoDrainBodyDisabledConnectionNotReused(t *testing.T) {
 	var actualConnections int32
+	// Exceed net/http's automatic drain limit (256 KiB) so this tests the
+	// client's AutoDrainBody option, not the transport's own fallback.
+	body := []byte(`{"status":"ok","padding":"` + strings.Repeat("x", 512<<10) + `"}`)
 	ts := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("X-Elastic-Product", "Elasticsearch")
+		w.Header().Set("Content-Length", strconv.Itoa(len(body)))
 		w.WriteHeader(http.StatusOK)
-		if _, err := w.Write([]byte(`{"status":"ok","padding":"` + strings.Repeat("x", 3000) + `"}`)); err != nil {
-			t.Errorf("failed to write response: %v", err)
-		}
+		// The client closes the unread body, which may interrupt this write.
+		_, _ = w.Write(body)
 	}))
 	ts.Config.ConnState = func(_ net.Conn, state http.ConnState) {
 		if state == http.StateNew {
