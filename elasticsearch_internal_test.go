@@ -641,6 +641,8 @@ func TestCompatibilityHeader(t *testing.T) {
 		configVar           bool
 		compatibilityHeader bool
 		bodyPresent         bool
+		bodyContentType     string
+		wantBodyContentType string
 		expectsHeader       []string
 	}{
 		{
@@ -683,6 +685,32 @@ func TestCompatibilityHeader(t *testing.T) {
 			configVar:           true,
 			expectsHeader:       []string{"application/vnd.elasticsearch+json;compatible-with=9"},
 		},
+		{
+			name:                "NDJSON body gets a compatible NDJSON content type",
+			compatibilityHeader: true,
+			configVar:           true,
+			bodyPresent:         true,
+			bodyContentType:     "Application/X-NDJSON; charset=utf-8",
+			wantBodyContentType: "application/vnd.elasticsearch+x-ndjson;compatible-with=9",
+			expectsHeader:       []string{"application/vnd.elasticsearch+json;compatible-with=9"},
+		},
+		{
+			name:                "Typed NDJSON is not overwritten by compatible JSON",
+			compatibilityHeader: true,
+			configVar:           true,
+			bodyPresent:         true,
+			bodyContentType:     "application/vnd.elasticsearch+x-ndjson;compatible-with=9",
+			wantBodyContentType: "application/vnd.elasticsearch+x-ndjson;compatible-with=9",
+			expectsHeader:       []string{"application/vnd.elasticsearch+json;compatible-with=9"},
+		},
+		{
+			name:                "An NDJSON parameter does not change a JSON media type",
+			compatibilityHeader: true,
+			configVar:           true,
+			bodyPresent:         true,
+			bodyContentType:     "application/json; profile=x-ndjson",
+			expectsHeader:       []string{"application/vnd.elasticsearch+json;compatible-with=9"},
+		},
 	}
 
 	for _, test := range tests {
@@ -698,8 +726,12 @@ func TestCompatibilityHeader(t *testing.T) {
 							}
 
 							if test.bodyPresent {
-								if !reflect.DeepEqual(req.Header["Content-Type"], test.expectsHeader) {
-									t.Errorf("Compatibility header with Body enabled, not in request headers, got: %s, want: %s", req.Header["Content-Type"], test.expectsHeader)
+								want := test.wantBodyContentType
+								if want == "" {
+									want = test.expectsHeader[0]
+								}
+								if req.Header.Get("Content-Type") != want {
+									t.Errorf("Compatibility header with Body enabled, not in request headers, got: %s, want: %s", req.Header.Get("Content-Type"), want)
 								}
 							} else {
 								if reflect.DeepEqual(req.Header["Content-Type"], test.expectsHeader) {
@@ -728,6 +760,9 @@ func TestCompatibilityHeader(t *testing.T) {
 			req := &http.Request{URL: &url.URL{}, Header: make(http.Header)}
 			if test.bodyPresent {
 				req.Body = io.NopCloser(strings.NewReader("{}"))
+				if test.bodyContentType != "" {
+					req.Header.Set("Content-Type", test.bodyContentType)
+				}
 			}
 
 			_, _ = c.Perform(req)

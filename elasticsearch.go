@@ -56,7 +56,8 @@ const (
 	// each request to Elasticsearch.
 	HeaderClientMeta = "x-elastic-client-meta"
 
-	compatibilityHeader = "application/vnd.elasticsearch+json;compatible-with=9"
+	compatibilityHeader       = "application/vnd.elasticsearch+json;compatible-with=9"
+	compatibilityHeaderNDJSON = "application/vnd.elasticsearch+x-ndjson;compatible-with=9"
 
 	typedClientMetaFlag = "hl=1"
 )
@@ -553,7 +554,14 @@ func (c *BaseClient) Perform(req *http.Request) (*http.Response, error) {
 	// Compatibility Header
 	if c.compatibilityHeader {
 		if req.Body != nil {
-			req.Header.Set("Content-Type", compatibilityHeader)
+			contentType, _, _ := strings.Cut(req.Header.Get("Content-Type"), ";")
+			contentType = strings.TrimSpace(contentType)
+			if strings.EqualFold(contentType, "application/x-ndjson") ||
+				strings.EqualFold(contentType, "application/vnd.elasticsearch+x-ndjson") {
+				req.Header.Set("Content-Type", compatibilityHeaderNDJSON)
+			} else {
+				req.Header.Set("Content-Type", compatibilityHeader)
+			}
 		}
 		req.Header.Set("Accept", compatibilityHeader)
 	}
