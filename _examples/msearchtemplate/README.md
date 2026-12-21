@@ -1,7 +1,7 @@
 # Example: MSearchTemplate
 
 The [`default.go`](default.go) example demonstrates two ways to call the
-[`_msearch/template`](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-msearch-template)
+[`_msearch/template`](https://www.elastic.co/docs/api/elasticsearch/operation/operation-msearch-template)
 API with the Go client:
 
 - `esapi` (`Client`) with a raw NDJSON payload.

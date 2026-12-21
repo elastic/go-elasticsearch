@@ -5,7 +5,7 @@ mapped_pages:
 
 # Bulk indexing [bulk]
 
-When ingesting many documents, use the Bulk API to send multiple operations in a single request. For the full bulk API reference, see the [Bulk API documentation](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk). For raw-NDJSON bulk requests, see the [low-level API](/reference/low-level-api/index.md).
+When ingesting many documents, use the Bulk API to send multiple operations in a single request. For the full bulk API reference, see the [Bulk API documentation](https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk). For raw-NDJSON bulk requests, see the [low-level API](/reference/low-level-api/index.md).
 
 ## Direct bulk requests [_direct_bulk]
 

@@ -6,7 +6,7 @@ mapped_pages:
 
 # Searching [search]
 
-This page covers how to build and run search queries with the Go client using the [typed API](/reference/typed-api/index.md) and the [`esdsl`](/reference/typed-api/esdsl.md) builders. For the full {{es}} search API reference, see the [Search API documentation](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search). For raw-JSON searches, see the [low-level API](/reference/low-level-api/index.md).
+This page covers how to build and run search queries with the Go client using the [typed API](/reference/typed-api/index.md) and the [`esdsl`](/reference/typed-api/esdsl.md) builders. For the full {{es}} search API reference, see the [Search API documentation](https://www.elastic.co/docs/api/elasticsearch/operation/operation-search). For raw-JSON searches, see the [low-level API](/reference/low-level-api/index.md).
 
 ```go subs=true
 import "github.com/elastic/go-elasticsearch/v{{ version.elasticsearch-client-go | M }}/typedapi/esdsl"
