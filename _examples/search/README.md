@@ -1,7 +1,7 @@
 # Example: Search
 
 The [`default.go`](default.go) example shows two equivalent ways to call the
-[`_search`](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search)
+[`_search`](https://www.elastic.co/docs/api/elasticsearch/operation/operation-search)
 API with the typed client (`TypedClient`):
 
 - building the query with the [`esdsl`](../../typedapi/esdsl) helpers (recommended), and
