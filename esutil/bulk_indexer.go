@@ -616,6 +616,7 @@ func (w *worker) run() {
 					w.flush(ctx)
 				}
 
+				start := w.buf.Len()
 				if err := w.writeMeta(&item); err != nil {
 					if item.OnFailure != nil {
 						item.OnFailure(item.ctx, item, BulkIndexerResponseItem{}, err)
@@ -625,6 +626,8 @@ func (w *worker) run() {
 				}
 
 				if err := w.writeBody(&item); err != nil {
+					// Remove the metadata, or the next item would be read as this body.
+					w.buf.Truncate(start)
 					if item.OnFailure != nil {
 						item.OnFailure(item.ctx, item, BulkIndexerResponseItem{}, err)
 					}
