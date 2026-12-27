@@ -157,13 +157,13 @@ func (item *BulkIndexerItem) marshallMeta() {
 	aux := make([]byte, 0, 256)
 
 	item.meta.WriteRune('{')
-	item.meta.Write(strconv.AppendQuote(aux, item.Action))
+	item.meta.Write(appendJSONString(aux, item.Action))
 	aux = aux[:0]
 	item.meta.WriteRune(':')
 	item.meta.WriteRune('{')
 	if item.DocumentID != "" {
 		item.meta.WriteString(`"_id":`)
-		item.meta.Write(strconv.AppendQuote(aux, item.DocumentID))
+		item.meta.Write(appendJSONString(aux, item.DocumentID))
 		aux = aux[:0]
 	}
 
@@ -176,7 +176,7 @@ func (item *BulkIndexerItem) marshallMeta() {
 	if item.DocumentID != "" && item.VersionType != "" {
 		item.meta.WriteRune(',')
 		item.meta.WriteString(`"version_type":`)
-		item.meta.Write(strconv.AppendQuote(aux, item.VersionType))
+		item.meta.Write(appendJSONString(aux, item.VersionType))
 		aux = aux[:0]
 	}
 
@@ -185,7 +185,7 @@ func (item *BulkIndexerItem) marshallMeta() {
 			item.meta.WriteRune(',')
 		}
 		item.meta.WriteString(`"routing":`)
-		item.meta.Write(strconv.AppendQuote(aux, item.Routing))
+		item.meta.Write(appendJSONString(aux, item.Routing))
 		aux = aux[:0]
 	}
 	if item.Index != "" {
@@ -193,7 +193,7 @@ func (item *BulkIndexerItem) marshallMeta() {
 			item.meta.WriteRune(',')
 		}
 		item.meta.WriteString(`"_index":`)
-		item.meta.Write(strconv.AppendQuote(aux, item.Index))
+		item.meta.Write(appendJSONString(aux, item.Index))
 		aux = aux[:0]
 	}
 	if item.RetryOnConflict != nil && item.Action == "update" {
@@ -224,6 +224,18 @@ func (item *BulkIndexerItem) marshallMeta() {
 	item.meta.WriteRune('}')
 	item.meta.WriteRune('}')
 	item.meta.WriteRune('\n')
+}
+
+// appendJSONString appends s to dst as a quoted JSON string.
+// strconv.AppendQuote produces Go escapes such as \x01, which are not valid JSON.
+func appendJSONString(dst []byte, s string) []byte {
+	for i := 0; i < len(s); i++ {
+		if s[i] < 0x20 || s[i] > 0x7e {
+			b, _ := json.Marshal(s) // marshalling a string cannot fail
+			return append(dst, b...)
+		}
+	}
+	return strconv.AppendQuote(dst, s)
 }
 
 // computeLength calculate the size of the body and the metadata.
