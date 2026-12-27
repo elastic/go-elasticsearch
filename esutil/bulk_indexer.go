@@ -380,6 +380,11 @@ func (bi *bulkIndexer) Add(ctx context.Context, item BulkIndexerItem) error {
 		item.ctx = ctx
 	}
 
+	// The item may have been added before, for example when it is retried from
+	// OnFailure, so discard the previous metadata and length.
+	item.meta = bytes.Buffer{}
+	item.payloadLength = 0
+
 	// Serialize metadata to JSON
 	item.marshallMeta()
 	// Compute length for body & metadata
