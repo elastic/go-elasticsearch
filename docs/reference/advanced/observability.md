@@ -70,8 +70,19 @@ The built-in instrumentation follows the [OpenTelemetry Semantic Conventions for
 | `url.full`                      | The full request URL                                                         | `https://localhost:9200/my-index/_search`        |
 | `server.address`                | The {{es}} node hostname                                                     | `localhost`                                      |
 | `server.port`                   | The {{es}} node port                                                         | `9200`                                           |
-| `db.elasticsearch.cluster.name` | The cluster name (from response header `X-Found-Handling-Cluster`)           | `my-cluster`                                     |
+| `db.elasticsearch.cluster.name` | The cluster name (from response headers, see below)                          | `my-cluster`                                     |
 | `db.elasticsearch.node.name`    | The node name (from response header `X-Found-Handling-Instance`)             | `instance-001`                                   |
+
+### Capturing the {{es}} cluster name [_otel_cluster_name]
+
+The built-in instrumentation automatically captures the `db.elasticsearch.cluster.name` span attribute whenever {{es}} includes the cluster name in its response headers. No client-side configuration is required.
+
+The source of the cluster name depends on your deployment:
+
+- **Elastic Cloud**: Automatically populates the cluster's canonical, globally unique ID (extracted from the `X-Found-Handling-Cluster` proxy header).
+- **Self-managed {{es}} (v9.6+)**: Populates the configured `cluster.name` (extracted from the `Elastic-Cluster-Name` header). To enable this header, set `http.headers.cluster_name.enabled: true` in your cluster settings.
+
+If both headers are present, `X-Found-Handling-Cluster` takes precedence. If neither is present, the attribute is not set.
 
 ### Full example [_otel_full_example]
 
