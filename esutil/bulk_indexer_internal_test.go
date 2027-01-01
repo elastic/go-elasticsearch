@@ -1309,7 +1309,16 @@ func TestBulkIndexer(t *testing.T) {
 				`{"index":{"_id":"1"}}` + "\n",
 			},
 			{
-				"with retry_on_conflict",
+				"with require_alias and retry_on_conflict and bad action",
+			args{BulkIndexerItem{
+				Action:          "index",
+				RequireAlias:    true,
+				RetryOnConflict: esapi.IntPtr(3),
+			}},
+			`{"index":{"require_alias":true}}` + "\n",
+		},
+		{
+			"with retry_on_conflict",
 				args{BulkIndexerItem{
 					Action:          "update",
 					DocumentID:      "1",
