@@ -161,59 +161,60 @@ func (item *BulkIndexerItem) marshallMeta() {
 	aux = aux[:0]
 	item.meta.WriteRune(':')
 	item.meta.WriteRune('{')
+
+	first := true
+	separator := func() {
+		if !first {
+			item.meta.WriteRune(',')
+		}
+		first = false
+	}
 	if item.DocumentID != "" {
+		separator()
 		item.meta.WriteString(`"_id":`)
 		item.meta.Write(strconv.AppendQuote(aux, item.DocumentID))
 		aux = aux[:0]
 	}
 
 	if item.DocumentID != "" && item.Version != nil {
-		item.meta.WriteRune(',')
+		separator()
 		item.meta.WriteString(`"version":`)
 		item.meta.WriteString(strconv.FormatInt(*item.Version, 10))
 	}
 
 	if item.DocumentID != "" && item.VersionType != "" {
-		item.meta.WriteRune(',')
+		separator()
 		item.meta.WriteString(`"version_type":`)
 		item.meta.Write(strconv.AppendQuote(aux, item.VersionType))
 		aux = aux[:0]
 	}
 
 	if item.Routing != "" {
-		if item.DocumentID != "" {
-			item.meta.WriteRune(',')
-		}
+		separator()
 		item.meta.WriteString(`"routing":`)
 		item.meta.Write(strconv.AppendQuote(aux, item.Routing))
 		aux = aux[:0]
 	}
 	if item.Index != "" {
-		if item.DocumentID != "" || item.Routing != "" {
-			item.meta.WriteRune(',')
-		}
+		separator()
 		item.meta.WriteString(`"_index":`)
 		item.meta.Write(strconv.AppendQuote(aux, item.Index))
 		aux = aux[:0]
 	}
 	if item.RetryOnConflict != nil && item.Action == "update" {
-		if item.DocumentID != "" || item.Routing != "" || item.Index != "" {
-			item.meta.WriteString(",")
-		}
+		separator()
 		item.meta.WriteString(`"retry_on_conflict":`)
 		item.meta.Write(strconv.AppendInt(aux, int64(*item.RetryOnConflict), 10))
 		aux = aux[:0]
 	}
 	if item.RequireAlias {
-		if item.DocumentID != "" || item.Routing != "" || item.Index != "" || item.RetryOnConflict != nil {
-			item.meta.WriteString(",")
-		}
+		separator()
 		item.meta.WriteString(`"require_alias":`)
 		item.meta.Write(strconv.AppendBool(aux, item.RequireAlias))
 	}
 
 	if item.DocumentID != "" && item.IfSeqNo != nil && item.IfPrimaryTerm != nil {
-		item.meta.WriteRune(',')
+		separator()
 		item.meta.WriteString(`"if_seq_no":`)
 		item.meta.WriteString(strconv.FormatInt(*item.IfSeqNo, 10))
 		item.meta.WriteRune(',')
