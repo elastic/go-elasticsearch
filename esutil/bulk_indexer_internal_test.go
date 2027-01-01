@@ -1174,6 +1174,15 @@ func TestBulkIndexer(t *testing.T) {
 		if biFailureCallbacksCalled.Load() != 1 {
 			t.Errorf("Unexpected NumFailedCallbacks: want=%d, got=%d", 1, biFailureCallbacksCalled.Load())
 		}
+
+		// Items reported through OnFailure are counted as failed.
+		stats := bi.Stats()
+		if stats.NumFailed != 1 {
+			t.Errorf("Unexpected NumFailed: want=%d, got=%d", 1, stats.NumFailed)
+		}
+		if stats.NumFlushed != 0 {
+			t.Errorf("Unexpected NumFlushed: want=%d, got=%d", 0, stats.NumFlushed)
+		}
 	})
 
 	t.Run("Custom JSON Decoder", func(t *testing.T) {

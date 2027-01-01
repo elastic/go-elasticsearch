@@ -779,6 +779,7 @@ func (w *worker) flushBuffer(ctx context.Context) error {
 	}
 
 	if unmarshalErr := w.bi.config.Decoder.UnmarshalFromReader(res.Body, &blk); unmarshalErr != nil {
+		atomic.AddUint64(&w.bi.stats.numFailed, uint64(len(w.items)))
 		// TODO(karmi): Wrap error (include response struct)
 		w.handleError(ctx, fmt.Errorf("flush: %w", unmarshalErr))
 		return fmt.Errorf("flush: error parsing response body: %w", unmarshalErr)
